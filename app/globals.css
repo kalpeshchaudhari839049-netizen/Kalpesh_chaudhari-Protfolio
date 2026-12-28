@@ -614,6 +614,10 @@ a {
   background: var(--notebook-bg);
 }
 
+.notebook-animation {
+  width: 100%;
+}
+
 .notebook-bar {
   display: flex;
   min-height: 48px;
@@ -865,6 +869,18 @@ a {
   margin-right: max(32px, calc((100% - 1200px) / 2));
 }
 
+.projects-viewport {
+  max-width: 1200px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  scrollbar-width: thin;
+}
+
+.projects-section[data-horizontal-scroll="active"] .projects-viewport {
+  overflow: hidden;
+}
+
 .section-heading-row {
   display: flex;
   align-items: flex-end;
@@ -886,18 +902,23 @@ a {
 
 .projects-track {
   display: flex;
+  width: max-content;
   gap: 14px;
-  overflow-x: auto;
-  padding: 0 max(32px, calc((100% - 1200px) / 2)) 16px 0;
-  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
-  scrollbar-width: thin;
+  padding: 0 32px 16px 0;
   scroll-snap-type: x mandatory;
+}
+
+.project-card-reveal {
+  display: flex;
+  flex: 0 0 min(900px, 82vw);
+  scroll-snap-align: start;
 }
 
 .project-card {
   display: flex;
+  width: 100%;
   min-height: 500px;
-  flex: 0 0 min(570px, 76vw);
+  flex: 1;
   flex-direction: column;
   scroll-snap-align: start;
   padding: 22px;
@@ -1187,8 +1208,26 @@ a {
     margin-right: 24px;
   }
 
+  .projects-viewport {
+    max-width: none;
+    overflow: visible;
+  }
+
   .projects-track {
-    padding-right: 24px;
+    width: 100%;
+    flex-direction: column;
+    gap: 14px;
+    padding: 0;
+  }
+
+  .project-card-reveal {
+    width: 100%;
+    flex: 0 0 auto;
+    scroll-snap-align: none;
+  }
+
+  .project-card {
+    flex-basis: auto;
   }
 
   .contact-section {
@@ -1431,13 +1470,12 @@ a {
   }
 
   .projects-track {
-    gap: 10px;
-    padding-right: 20px;
+    gap: 14px;
+    padding: 0;
   }
 
   .project-card {
     min-height: 500px;
-    flex-basis: 86vw;
     padding: 17px;
   }
 
@@ -1657,6 +1695,54 @@ a {
 }
 
 @media (max-width: 640px) {
+  @media (prefers-reduced-motion: no-preference) {
+    .button,
+    .contact-link,
+    .skill-card,
+    .project-card,
+    .certification-item,
+    .theme-toggle,
+    .theme-swatch,
+    .theme-mode-button {
+      transition:
+        transform 180ms ease,
+        border-color 180ms ease,
+        box-shadow 180ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .skill-card:hover {
+      border-color: var(--accent-readable);
+      box-shadow: 0 10px 26px var(--shadow-color);
+    }
+
+    .project-card:hover,
+    .certification-item:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-readable);
+      box-shadow: 0 12px 30px var(--shadow-color);
+    }
+
+    .contact-link:hover {
+      transform: translateY(-1px);
+    }
+
+    .theme-toggle:hover {
+      transform: translateY(-2px);
+    }
+
+    .theme-swatch:hover {
+      transform: scale(1.08);
+    }
+
+    .theme-mode-button:hover {
+      border-color: var(--accent-readable);
+    }
+  }
+
   .theme-customizer {
     right: 14px;
     bottom: 14px;

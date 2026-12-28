@@ -8,6 +8,12 @@ import {
   Mail,
   Terminal,
 } from "lucide-react";
+import {
+  HeroEntrance,
+  NotebookRun,
+  ProjectsPin,
+  Reveal,
+} from "./components/ScrollAnimations";
 import { portfolioData } from "./data/portfolio";
 
 function ScatterPlot() {
@@ -110,7 +116,7 @@ export default function Home() {
       </header>
 
       <section className="hero section-shell" id="home">
-        <div className="hero-copy">
+        <HeroEntrance className="hero-copy">
           <p className="eyebrow"><span className="eyebrow-mark" />{portfolioData.hero.eyebrow}</p>
           <h1>{portfolioData.identity.firstName}<br /><span>{portfolioData.identity.lastName}</span></h1>
           <p className="hero-role">{portfolioData.identity.title}</p>
@@ -127,148 +133,158 @@ export default function Home() {
             <span><span className="meta-indicator" /> {portfolioData.hero.opportunityLabel}</span>
             <span>{portfolioData.hero.meta}</span>
           </div>
-        </div>
-        <div className="hero-visual">
+        </HeroEntrance>
+        <HeroEntrance className="hero-visual" delay={0.14}>
           <div className="visual-coordinate coordinate-top">{portfolioData.hero.chartPreviewLabel}</div>
           <ScatterPlot />
           <div className="visual-coordinate coordinate-bottom"><span>{portfolioData.hero.chartFigure}</span> {portfolioData.hero.chartDescription}</div>
-        </div>
+        </HeroEntrance>
         <a className="scroll-cue" href="#about" aria-label="Scroll to about section">
           <span>SCROLL TO EXPLORE</span><span className="scroll-line" />
         </a>
       </section>
 
       <section className="content-section section-shell" id="about">
-        <div className="section-heading">
+        <Reveal className="section-heading">
           <p className="section-kicker">{portfolioData.about.eyebrow}</p>
           <h2>{portfolioData.about.title}</h2>
           <p>{portfolioData.about.description}</p>
-        </div>
-        <div className="notebook">
-          <div className="notebook-bar">
-            <div className="window-dots"><i /><i /><i /></div>
-            <span><Terminal size={14} />{portfolioData.about.notebookLabel}</span>
-            <span className="notebook-kernel"><i /> {portfolioData.about.notebookRuntime}</span>
-          </div>
-          <div className="notebook-cell">
-            <span className="cell-prompt">In&nbsp; [1]:</span>
-            <code><span className="code-name">{portfolioData.about.notebookInput.variable}</span> = <span className="code-string">{portfolioData.about.notebookInput.value}</span></code>
-            <span className="cell-status">{portfolioData.about.notebookCell}</span>
-          </div>
-          <div className="notebook-cell notebook-output">
-            <span className="cell-prompt">Out [1]:</span>
-            <p>{portfolioData.about.notebookOutput}</p>
-          </div>
-          <div className="education-block" id="education">
-            <div className="education-heading"><GraduationCap size={18} /><h3>Education</h3></div>
-            <div className="education-list">
-              {portfolioData.education.entries.map((entry) => (
-                <article className="education-entry" key={entry.qualification}>
-                  <span className="education-mark" />
-                  <div>
-                    <h4>{entry.qualification}</h4>
-                    <p>{entry.institution}</p>
-                  </div>
-                  {entry.period && <span className="education-period">{entry.period}</span>}
-                </article>
-              ))}
+        </Reveal>
+        <NotebookRun>
+          <div className="notebook">
+            <div className="notebook-bar">
+              <div className="window-dots"><i /><i /><i /></div>
+              <span><Terminal size={14} />{portfolioData.about.notebookLabel}</span>
+              <span className="notebook-kernel"><i /> {portfolioData.about.notebookRuntime}</span>
+            </div>
+            <div className="notebook-cell" data-notebook-cell>
+              <span className="cell-prompt">In&nbsp; [1]:</span>
+              <code><span className="code-name">{portfolioData.about.notebookInput.variable}</span> = <span className="code-string">{portfolioData.about.notebookInput.value}</span></code>
+              <span className="cell-status">{portfolioData.about.notebookCell}</span>
+            </div>
+            <div className="notebook-cell notebook-output" data-notebook-cell>
+              <span className="cell-prompt">Out [1]:</span>
+              <p>{portfolioData.about.notebookOutput}</p>
+            </div>
+            <div className="education-block" id="education">
+              <div className="education-heading"><GraduationCap size={18} /><h3>Education</h3></div>
+              <div className="education-list">
+                {portfolioData.education.entries.map((entry) => (
+                  <article className="education-entry" key={entry.qualification}>
+                    <span className="education-mark" />
+                    <div>
+                      <h4>{entry.qualification}</h4>
+                      <p>{entry.institution}</p>
+                    </div>
+                    {entry.period && <span className="education-period">{entry.period}</span>}
+                  </article>
+                ))}
+              </div>
             </div>
           </div>
-        </div>
+        </NotebookRun>
       </section>
 
       <section className="content-section skills-section section-shell" id="skills">
-        <div className="section-heading">
+        <Reveal className="section-heading">
           <p className="section-kicker">{portfolioData.skills.eyebrow}</p>
           <h2>{portfolioData.skills.title}</h2>
           <p>{portfolioData.skills.description}</p>
-        </div>
+        </Reveal>
         <div className="skills-grid">
           {portfolioData.skills.groups.map((group, index) => (
-            <article className="skill-card" key={group.name}>
-              <div className="skill-card-heading">
-                <span className={`skill-index skill-index-${index + 1}`}>0{index + 1}</span>
-                <h3>{group.name}</h3>
-              </div>
-              <div className="skill-list">
-                {group.items.map((skill) => <span key={skill}>{skill}</span>)}
-              </div>
-            </article>
+            <Reveal className="skill-card" delay={index * 0.08} key={group.name}>
+              <article>
+                <div className="skill-card-heading">
+                  <span className={`skill-index skill-index-${index + 1}`}>0{index + 1}</span>
+                  <h3>{group.name}</h3>
+                </div>
+                <div className="skill-list">
+                  {group.items.map((skill) => <span key={skill}>{skill}</span>)}
+                </div>
+              </article>
+            </Reveal>
           ))}
         </div>
       </section>
 
-      <section className="content-section projects-section section-shell" id="projects">
-        <div className="section-heading section-heading-row">
+      <ProjectsPin className="content-section projects-section section-shell">
+        <Reveal className="section-heading section-heading-row">
           <div>
             <p className="section-kicker">{portfolioData.projects.eyebrow}</p>
             <h2>{portfolioData.projects.title}</h2>
             <p>{portfolioData.projects.description}</p>
           </div>
           <span className="projects-hint">{portfolioData.projects.scrollHint} <ArrowRight size={15} /></span>
-        </div>
-        <div className="projects-track">
-          {portfolioData.projects.items.map((project, index) => (
-            <article className={`project-card project-card-${index + 1}`} key={project.name}>
-              <div className="project-card-top">
-                <span className="project-number">PROJECT / 0{index + 1}</span>
-                <span className="project-glyph">{index === 0 ? <Braces size={22} /> : <Terminal size={22} />}</span>
-              </div>
-              <div className="project-card-main">
-                <p className="project-subtitle">{project.subtitle}</p>
-                <h3>{project.name}</h3>
-                <p className="project-description">{project.description}</p>
-                <ul className="project-features">
-                  {project.features.map((feature) => <li key={feature}>{feature}</li>)}
-                </ul>
-              </div>
-              <div className="project-card-bottom">
-                <div className="project-tags">
-                  {project.technologies.map((technology) => <span key={technology}>{technology}</span>)}
-                </div>
-                {(project.links.github || project.links.demo) && (
-                  <div className="project-links">
-                    {project.links.github && (
-                      <a href={project.links.github} target="_blank" rel="noreferrer">
-                        <Github size={15} /> {portfolioData.projects.githubLabel} <ArrowUpRight size={14} />
-                      </a>
-                    )}
-                    {project.links.demo && (
-                      <a href={project.links.demo} target="_blank" rel="noreferrer">
-                        {portfolioData.projects.demoLabel} <ArrowUpRight size={14} />
-                      </a>
+        </Reveal>
+        <div className="projects-viewport">
+          <div className="projects-track">
+            {portfolioData.projects.items.map((project, index) => (
+              <Reveal className="project-card-reveal" delay={index * 0.08} key={project.name}>
+                <article className={`project-card project-card-${index + 1}`}>
+                  <div className="project-card-top">
+                    <span className="project-number">PROJECT / 0{index + 1}</span>
+                    <span className="project-glyph">{index === 0 ? <Braces size={22} /> : <Terminal size={22} />}</span>
+                  </div>
+                  <div className="project-card-main">
+                    <p className="project-subtitle">{project.subtitle}</p>
+                    <h3>{project.name}</h3>
+                    <p className="project-description">{project.description}</p>
+                    <ul className="project-features">
+                      {project.features.map((feature) => <li key={feature}>{feature}</li>)}
+                    </ul>
+                  </div>
+                  <div className="project-card-bottom">
+                    <div className="project-tags">
+                      {project.technologies.map((technology) => <span key={technology}>{technology}</span>)}
+                    </div>
+                    {(project.links.github || project.links.demo) && (
+                      <div className="project-links">
+                        {project.links.github && (
+                          <a href={project.links.github} target="_blank" rel="noreferrer">
+                            <Github size={15} /> {portfolioData.projects.githubLabel} <ArrowUpRight size={14} />
+                          </a>
+                        )}
+                        {project.links.demo && (
+                          <a href={project.links.demo} target="_blank" rel="noreferrer">
+                            {portfolioData.projects.demoLabel} <ArrowUpRight size={14} />
+                          </a>
+                        )}
+                      </div>
                     )}
                   </div>
-                )}
-              </div>
-            </article>
-          ))}
+                </article>
+              </Reveal>
+            ))}
+          </div>
         </div>
-      </section>
+      </ProjectsPin>
 
       <section className="content-section certifications-section section-shell" id="certifications">
-        <div className="section-heading">
+        <Reveal className="section-heading">
           <p className="section-kicker">{portfolioData.certifications.eyebrow}</p>
           <h2>{portfolioData.certifications.title}</h2>
-        </div>
+        </Reveal>
         <div className="certification-list">
           {portfolioData.certifications.items.map((item, index) => (
-            <article className="certification-item" key={item}>
-              <span className="certification-number">0{index + 1}</span>
-              <h3>{item}</h3>
-              <ArrowUpRight size={19} />
-            </article>
+            <Reveal className="certification-item-reveal" delay={index * 0.08} key={item}>
+              <article className="certification-item">
+                <span className="certification-number">0{index + 1}</span>
+                <h3>{item}</h3>
+                <ArrowUpRight size={19} />
+              </article>
+            </Reveal>
           ))}
         </div>
       </section>
 
       <section className="contact-section section-shell" id="contact">
-        <div className="contact-copy">
+        <Reveal className="contact-copy">
           <p className="section-kicker">{portfolioData.contact.eyebrow}</p>
           <h2>{portfolioData.contact.title}</h2>
           <p>{portfolioData.contact.description}</p>
-        </div>
-        <div className="contact-actions">
+        </Reveal>
+        <Reveal className="contact-actions" delay={0.12}>
           <a className="contact-link contact-email" href={`mailto:${portfolioData.identity.email}`}>
             <span className="contact-icon"><Mail size={18} /></span>
             <span><small>{portfolioData.contact.emailLabel}</small><strong>{portfolioData.identity.email}</strong></span>
@@ -279,7 +295,7 @@ export default function Home() {
             <span><small>{portfolioData.contact.githubLabel}</small><strong>github.com/kalpeshchaudhari839049-netizen</strong></span>
             <ArrowUpRight size={18} />
           </a>
-        </div>
+        </Reveal>
       </section>
 
       <footer className="site-footer section-shell">
