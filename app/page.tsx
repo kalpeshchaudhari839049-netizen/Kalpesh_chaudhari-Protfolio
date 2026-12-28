@@ -1,257 +1,291 @@
-import Image from "next/image";
 import {
-  ArrowDown,
+  ArrowDownRight,
+  ArrowRight,
   ArrowUpRight,
-  Database,
-  Download,
+  Braces,
   Github,
   GraduationCap,
   Mail,
-  Menu,
-  X,
-  Code2,
-  ExternalLink,
+  Terminal,
 } from "lucide-react";
+import { portfolioData } from "./data/portfolio";
 
-const navItems = [
-  ["Home", "home"],
-  ["About", "about"],
-  ["Skills", "skills"],
-  ["Projects", "projects"],
-  ["Experience", "experience"],
-  ["Education", "education"],
-  ["Contact", "contact"],
-] as const;
-
-const skillGroups = [
-  { title: "Programming", items: ["Java", "Python", "JavaScript", "SQL"] },
-  { title: "Web Development", items: ["HTML", "CSS", "React.js", "Bootstrap", "Streamlit", "REST API"] },
-  { title: "Data Analytics", items: ["NumPy", "Pandas", "Matplotlib", "Power BI", "Excel", "Data Visualization"] },
-  { title: "Database", items: ["MySQL", "Oracle", "DBMS"] },
-  { title: "Tools", items: ["Git", "GitHub", "VS Code", "Vercel"] },
-  { title: "Soft Skills", items: ["Problem Solving", "Analytical Thinking", "Teamwork", "Communication"] },
-];
-
-const projects = [
-  {
-    title: "Smart Physical Training Application",
-    image: "/images/smart-training.webp",
-    url: "https://fitnees-app-semester-project-6t3ttzlna4dmxkrjvviqre.streamlit.app/",
-    description: "A smart physical training application that collects fitness information and provides personalized workout recommendations.",
-    technologies: ["Streamlit", "Database", "Python"],
-    status: "Database Connected",
-  },
-  {
-    title: "Scan Packet",
-    image: "/images/scan-packet.webp",
-    url: "https://scan-packet.vercel.app/",
-    description: "A package declaration scanning application for browser-based OCR, label text review and AI compliance workflows.",
-    technologies: ["OCR", "Web App", "AI Compliance"],
-    status: "Frontend Application",
-  },
-  {
-    title: "Grantly",
-    image: "/images/grantly.webp",
-    url: "https://grantly-ten-mauve.vercel.app/",
-    description: "A student scholarship frontend for discovering opportunities, exploring eligibility and interacting with a scholarship interface.",
-    technologies: ["Frontend", "Scholarships", "UI/UX"],
-    status: "Frontend Only",
-  },
-];
+function ScatterPlot() {
+  return (
+    <div className="plot-card" aria-label="Decorative scatter plot preview">
+      <div className="plot-card-top">
+        <span className="plot-dot" />
+        <span>{portfolioData.hero.chartCaption}</span>
+        <span className="plot-menu" aria-hidden="true">···</span>
+      </div>
+      <div className="plot-title-row">
+        <div>
+          <p className="plot-overline">VISUALIZATION / 001</p>
+          <h2>{portfolioData.hero.chartTitle}</h2>
+        </div>
+        <span className="plot-icon"><Braces size={18} /></span>
+      </div>
+      <div className="plot-stage">
+        <div className="plot-grid" />
+        <div className="plot-plane">
+          <svg viewBox="0 0 440 300" role="img" aria-label="Abstract three-dimensional scatter plot">
+            <g className="plot-axes">
+              <path d="M55 222 202 260 389 212" />
+              <path d="M55 222 55 66" />
+              <path d="m55 222 127-117" />
+              <path d="m202 260 0-156" />
+              <path d="m389 212 0-155" />
+              <path d="m55 66 147 38 187-47" />
+              <path d="m182 105 0 155" />
+              <path d="m55 144 147 38 187-47" />
+            </g>
+            <g className="plot-trails">
+              <path d="m83 193 55-28 52-9 48-43 45 5 55-48" />
+              <path d="m105 130 38 34 51-7 53 36 45-23 37 15" />
+              <path d="m131 105 52 28 38-16 48 22 44-4 37 20" />
+            </g>
+            <g className="plot-points">
+              <circle cx="83" cy="193" r="5" />
+              <circle cx="105" cy="130" r="4" />
+              <circle cx="131" cy="105" r="5" />
+              <circle cx="138" cy="165" r="4" />
+              <circle cx="143" cy="164" r="6" />
+              <circle cx="158" cy="158" r="4" />
+              <circle cx="183" cy="133" r="5" />
+              <circle cx="190" cy="156" r="4" />
+              <circle cx="198" cy="157" r="6" />
+              <circle cx="221" cy="141" r="4" />
+              <circle cx="228" cy="112" r="5" />
+              <circle cx="236" cy="164" r="4" />
+              <circle cx="245" cy="177" r="5" />
+              <circle cx="255" cy="128" r="4" />
+              <circle cx="263" cy="133" r="6" />
+              <circle cx="278" cy="155" r="4" />
+              <circle cx="283" cy="118" r="5" />
+              <circle cx="298" cy="127" r="4" />
+              <circle cx="313" cy="101" r="6" />
+              <circle cx="324" cy="143" r="4" />
+              <circle cx="338" cy="77" r="5" />
+              <circle cx="354" cy="125" r="4" />
+              <circle cx="371" cy="94" r="5" />
+            </g>
+          </svg>
+        </div>
+        <span className="axis-label axis-x">{portfolioData.hero.axisLabels[0]}</span>
+        <span className="axis-label axis-y">{portfolioData.hero.axisLabels[1]}</span>
+        <span className="axis-label axis-z">{portfolioData.hero.axisLabels[2]}</span>
+        <span className="plot-watermark" aria-hidden="true">01</span>
+      </div>
+      <div className="plot-card-bottom">
+        <span><i className="legend-point" /> Data points</span>
+        <span>{portfolioData.hero.chartLabel}</span>
+      </div>
+    </div>
+  );
+}
 
 export default function Home() {
   return (
     <main>
-      <nav className="nav" aria-label="Primary navigation">
-        <a className="brand" href="#home" aria-label="Go to home">
+      <header className="site-header">
+        <a className="brand" href="#home" aria-label={`${portfolioData.identity.name} — home`}>
           <span className="brand-mark">KC</span>
-          <span>Kalpesh</span>
+          <span className="brand-name">Kalpesh<span className="brand-period">.</span></span>
+          <span className="brand-divider" />
+          <span className="brand-lab">{portfolioData.siteLabel.toUpperCase()}</span>
         </a>
-        <div className="nav-links desktop-nav">
-          {navItems.map(([label, id]) => (
-            <a key={id} href={`#${id}`}>{label}</a>
+        <nav className="desktop-nav" aria-label="Primary navigation">
+          {portfolioData.navigation.map((item) => (
+            <a href={item.href} key={item.href}>{item.label}</a>
           ))}
-          <a className="nav-contact" href="#contact">Let&apos;s Talk</a>
-        </div>
-        <details className="mobile-menu">
-          <summary aria-label="Toggle navigation menu">
-            <Menu className="menu-open" size={22} />
-            <X className="menu-close" size={22} />
-          </summary>
-          <div className="nav-links">
-            {navItems.map(([label, id]) => (
-              <a key={id} href={`#${id}`}>{label}</a>
+        </nav>
+        <details className="mobile-nav">
+          <summary aria-label="Open navigation menu"><span /><span /></summary>
+          <nav aria-label="Mobile navigation">
+            {portfolioData.navigation.map((item) => (
+              <a href={item.href} key={item.href}>{item.label}</a>
             ))}
-            <a className="nav-contact" href="#contact">Let&apos;s Talk</a>
-          </div>
+          </nav>
         </details>
-      </nav>
+      </header>
 
-      <section className="hero" id="home">
-        <div className="orb orb-one" />
-        <div className="orb orb-two" />
-        <div className="hero-grid">
-          <div className="hero-copy">
-            <p className="eyebrow"><span /> Available for opportunities</p>
-            <h1>Hi, I&apos;m <strong>Kalpesh</strong><br />Chaudhari.</h1>
-            <p className="hero-subtitle">B.Tech Data Science Student</p>
-            <p className="hero-description">
-              Building practical applications across data science, artificial intelligence and full-stack development.
-            </p>
-            <div className="hero-actions">
-              <a className="button button-primary" href="#projects">View Projects <ArrowDown size={17} /></a>
-              <a className="button button-secondary" href="/resume.pdf" download><Download size={17} /> Download Resume</a>
-            </div>
-            <div className="social-row">
-              <a href="https://github.com/kalpeshchaudhari839049-netizen" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                <Github size={20} />
-              </a>
-              <a href="mailto:kalpeshchaudhari839049@gmail.com" aria-label="Email"><Mail size={20} /></a>
-            </div>
+      <section className="hero section-shell" id="home">
+        <div className="hero-copy">
+          <p className="eyebrow"><span className="eyebrow-mark" />{portfolioData.hero.eyebrow}</p>
+          <h1>{portfolioData.identity.firstName}<br /><span>{portfolioData.identity.lastName}</span></h1>
+          <p className="hero-role">{portfolioData.identity.title}</p>
+          <p className="hero-summary">{portfolioData.identity.summary}</p>
+          <div className="hero-actions">
+            <a className="button button-primary" href="#projects">
+              {portfolioData.hero.primaryAction}<ArrowDownRight size={17} />
+            </a>
+            <a className="button button-secondary" href="#contact">
+              {portfolioData.hero.secondaryAction}<ArrowRight size={16} />
+            </a>
           </div>
-          <div className="portrait-wrap">
-            <div className="portrait-ring">
-          <Image
-           src="/images/profile.webp"
-           alt="Kalpesh Chaudhari"
-           width={900}
-           height={900}
-           sizes="(max-width: 760px) 270px, (max-width: 980px) 300px, 390px"
-           priority
-           className="rounded-full object-cover"
-          />
-            </div>
-            <div className="floating-tag tag-one"><Code2 size={16} /> Developer</div>
-            <div className="floating-tag tag-two"><Database size={16} /> Data Science</div>
+          <div className="hero-meta">
+            <span><span className="meta-indicator" /> {portfolioData.hero.opportunityLabel}</span>
+            <span>{portfolioData.hero.meta}</span>
           </div>
         </div>
-        <a className="scroll-cue" href="#about" aria-label="Scroll to about section"><ArrowDown size={18} /></a>
+        <div className="hero-visual">
+          <div className="visual-coordinate coordinate-top">{portfolioData.hero.chartPreviewLabel}</div>
+          <ScatterPlot />
+          <div className="visual-coordinate coordinate-bottom"><span>{portfolioData.hero.chartFigure}</span> {portfolioData.hero.chartDescription}</div>
+        </div>
+        <a className="scroll-cue" href="#about" aria-label="Scroll to about section">
+          <span>SCROLL TO EXPLORE</span><span className="scroll-line" />
+        </a>
       </section>
 
-      <section className="section" id="about">
+      <section className="content-section section-shell" id="about">
         <div className="section-heading">
-          <p className="section-kicker">01 / About</p>
-          <h2>Curiosity-driven.<br /><span>Solution-focused.</span></h2>
+          <p className="section-kicker">{portfolioData.about.eyebrow}</p>
+          <h2>{portfolioData.about.title}</h2>
+          <p>{portfolioData.about.description}</p>
         </div>
-        <div className="about-grid">
-          <div className="about-card">
-            <p>
-              I am a B.Tech Computer Science (Data Science) student at R. C. Patel Institute of Technology, Shirpur.
-              I enjoy turning ideas into practical software and exploring how data, AI and modern web technologies
-              can solve real problems.
-            </p>
+        <div className="notebook">
+          <div className="notebook-bar">
+            <div className="window-dots"><i /><i /><i /></div>
+            <span><Terminal size={14} />{portfolioData.about.notebookLabel}</span>
+            <span className="notebook-kernel"><i /> {portfolioData.about.notebookRuntime}</span>
           </div>
-          <div className="about-facts">
-            <div><span>Current focus</span><strong>Data Science & AI</strong></div>
-            <div><span>Location</span><strong>Shirpur, Maharashtra</strong></div>
-            <div><span>Core strength</span><strong>Problem solving</strong></div>
+          <div className="notebook-cell">
+            <span className="cell-prompt">In&nbsp; [1]:</span>
+            <code><span className="code-name">{portfolioData.about.notebookInput.variable}</span> = <span className="code-string">{portfolioData.about.notebookInput.value}</span></code>
+            <span className="cell-status">{portfolioData.about.notebookCell}</span>
+          </div>
+          <div className="notebook-cell notebook-output">
+            <span className="cell-prompt">Out [1]:</span>
+            <p>{portfolioData.about.notebookOutput}</p>
+          </div>
+          <div className="education-block" id="education">
+            <div className="education-heading"><GraduationCap size={18} /><h3>Education</h3></div>
+            <div className="education-list">
+              {portfolioData.education.entries.map((entry) => (
+                <article className="education-entry" key={entry.qualification}>
+                  <span className="education-mark" />
+                  <div>
+                    <h4>{entry.qualification}</h4>
+                    <p>{entry.institution}</p>
+                  </div>
+                  {entry.period && <span className="education-period">{entry.period}</span>}
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="section" id="skills">
+      <section className="content-section skills-section section-shell" id="skills">
         <div className="section-heading">
-          <p className="section-kicker">02 / Skills</p>
-          <h2>Tools I use to<br /><span>build and analyze.</span></h2>
+          <p className="section-kicker">{portfolioData.skills.eyebrow}</p>
+          <h2>{portfolioData.skills.title}</h2>
+          <p>{portfolioData.skills.description}</p>
         </div>
         <div className="skills-grid">
-          {skillGroups.map((group) => (
-            <article className="skill-card" key={group.title}>
-              <h3>{group.title}</h3>
-              <div className="chips">
-                {group.items.map((item) => <span key={item}>{item}</span>)}
+          {portfolioData.skills.groups.map((group, index) => (
+            <article className="skill-card" key={group.name}>
+              <div className="skill-card-heading">
+                <span className={`skill-index skill-index-${index + 1}`}>0{index + 1}</span>
+                <h3>{group.name}</h3>
+              </div>
+              <div className="skill-list">
+                {group.items.map((skill) => <span key={skill}>{skill}</span>)}
               </div>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="section" id="projects">
-        <div className="section-heading">
-          <p className="section-kicker">03 / Projects</p>
-          <h2>Selected work.<br /><span>Real applications.</span></h2>
+      <section className="content-section projects-section section-shell" id="projects">
+        <div className="section-heading section-heading-row">
+          <div>
+            <p className="section-kicker">{portfolioData.projects.eyebrow}</p>
+            <h2>{portfolioData.projects.title}</h2>
+            <p>{portfolioData.projects.description}</p>
+          </div>
+          <span className="projects-hint">{portfolioData.projects.scrollHint} <ArrowRight size={15} /></span>
         </div>
-        <div className="projects-grid">
-          {projects.map((project, index) => (
-            <article className="project-card" key={project.title}>
-              <a className="project-image" href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title} in a new tab`}>
-                <Image src={project.image} alt={`${project.title} application screenshot`} fill sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 980px) calc(50vw - 40px), 350px" />
-                <span className="project-open"><ExternalLink size={18} /></span>
-              </a>
-              <div className="project-content">
-                <div className="project-topline">
-                  <span>0{index + 1}</span>
-                  <span className="status">{project.status}</span>
-                </div>
-                <h3>{project.title}</h3>
-                <p>{project.description}</p>
-                <div className="chips compact">
+        <div className="projects-track">
+          {portfolioData.projects.items.map((project, index) => (
+            <article className={`project-card project-card-${index + 1}`} key={project.name}>
+              <div className="project-card-top">
+                <span className="project-number">PROJECT / 0{index + 1}</span>
+                <span className="project-glyph">{index === 0 ? <Braces size={22} /> : <Terminal size={22} />}</span>
+              </div>
+              <div className="project-card-main">
+                <p className="project-subtitle">{project.subtitle}</p>
+                <h3>{project.name}</h3>
+                <p className="project-description">{project.description}</p>
+                <ul className="project-features">
+                  {project.features.map((feature) => <li key={feature}>{feature}</li>)}
+                </ul>
+              </div>
+              <div className="project-card-bottom">
+                <div className="project-tags">
                   {project.technologies.map((technology) => <span key={technology}>{technology}</span>)}
                 </div>
+                {(project.links.github || project.links.demo) && (
+                  <div className="project-links">
+                    {project.links.github && (
+                      <a href={project.links.github} target="_blank" rel="noreferrer">
+                        <Github size={15} /> {portfolioData.projects.githubLabel} <ArrowUpRight size={14} />
+                      </a>
+                    )}
+                    {project.links.demo && (
+                      <a href={project.links.demo} target="_blank" rel="noreferrer">
+                        {portfolioData.projects.demoLabel} <ArrowUpRight size={14} />
+                      </a>
+                    )}
+                  </div>
+                )}
               </div>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="section split-section" id="experience">
+      <section className="content-section certifications-section section-shell" id="certifications">
         <div className="section-heading">
-          <p className="section-kicker">04 / Experience</p>
-          <h2>Growing through<br /><span>practical work.</span></h2>
+          <p className="section-kicker">{portfolioData.certifications.eyebrow}</p>
+          <h2>{portfolioData.certifications.title}</h2>
         </div>
-        <div className="timeline">
-          <article className="timeline-card">
-            <span className="timeline-dot" />
-            <p>Project & Learning Experience</p>
-            <h3>Application Development</h3>
-            <p>Building and improving web applications, data-focused projects and practical software solutions.</p>
-          </article>
-        </div>
-      </section>
-
-      <section className="section split-section" id="education">
-        <div className="section-heading">
-          <p className="section-kicker">05 / Education</p>
-          <h2>Academic<br /><span>foundation.</span></h2>
-        </div>
-        <div className="education-card">
-          <div className="education-icon"><GraduationCap size={28} /></div>
-          <div>
-            <span>2025 — Present</span>
-            <h3>B.Tech — Computer Science (Data Science)</h3>
-            <p>R. C. Patel Institute of Technology, Shirpur</p>
-          </div>
+        <div className="certification-list">
+          {portfolioData.certifications.items.map((item, index) => (
+            <article className="certification-item" key={item}>
+              <span className="certification-number">0{index + 1}</span>
+              <h3>{item}</h3>
+              <ArrowUpRight size={19} />
+            </article>
+          ))}
         </div>
       </section>
 
-      <section className="section" id="achievements">
-        <div className="section-heading">
-          <p className="section-kicker">06 / Learning & Activities</p>
-          <h2>Continuous<br /><span>development.</span></h2>
+      <section className="contact-section section-shell" id="contact">
+        <div className="contact-copy">
+          <p className="section-kicker">{portfolioData.contact.eyebrow}</p>
+          <h2>{portfolioData.contact.title}</h2>
+          <p>{portfolioData.contact.description}</p>
         </div>
-        <div className="achievement-grid">
-          <article><span>01</span><p>Python Programming and Data Structures — CodeChef practice and learning.</p></article>
-          <article><span>02</span><p>Java OOP and practical programming using Eclipse.</p></article>
-          <article><span>03</span><p>Participation in coding competitions and technical project activities.</p></article>
-        </div>
-      </section>
-
-      <section className="section contact-section" id="contact">
-        <div className="contact-card">
-          <p className="section-kicker">07 / Contact</p>
-          <h2>Let&apos;s build something<br /><span>meaningful.</span></h2>
-          <p>I am open to internships, entry-level opportunities and project collaborations.</p>
-          <div className="contact-actions">
-            <a className="button button-primary" href="mailto:kalpeshchaudhari839049@gmail.com"><Mail size={17} /> Email Me</a>
-            <a className="button button-secondary" href="https://github.com/kalpeshchaudhari839049-netizen" target="_blank" rel="noopener noreferrer"><Github size={17} /> GitHub</a>
-          </div>
+        <div className="contact-actions">
+          <a className="contact-link contact-email" href={`mailto:${portfolioData.identity.email}`}>
+            <span className="contact-icon"><Mail size={18} /></span>
+            <span><small>{portfolioData.contact.emailLabel}</small><strong>{portfolioData.identity.email}</strong></span>
+            <ArrowUpRight size={18} />
+          </a>
+          <a className="contact-link" href={portfolioData.identity.github} target="_blank" rel="noreferrer">
+            <span className="contact-icon"><Github size={18} /></span>
+            <span><small>{portfolioData.contact.githubLabel}</small><strong>github.com/kalpeshchaudhari839049-netizen</strong></span>
+            <ArrowUpRight size={18} />
+          </a>
         </div>
       </section>
 
-      <footer>
-        <a className="brand" href="#home"><span className="brand-mark">KC</span><span>Kalpesh</span></a>
-        <p>© {new Date().getFullYear()} Kalpesh Vilas Chaudhari</p>
-        <a href="#home" aria-label="Back to top"><ArrowUpRight size={18} /></a>
+      <footer className="site-footer section-shell">
+        <a className="brand" href="#home"><span className="brand-mark">KC</span><span className="brand-name">Kalpesh<span className="brand-period">.</span></span></a>
+        <span>{portfolioData.footer}</span>
+        <span>© {new Date().getFullYear()} {portfolioData.identity.name}</span>
       </footer>
     </main>
   );
